@@ -1,27 +1,59 @@
-# E-Commerce-Product-Data-Scraper-Using-Python-and-Excel
+# E-Commerce Product Data Analysis Using Web Scraping, Excel, and SQL
 
 ## Project Overview
-This project is a Python-based web scraping application that extracts product information from the website **Books to Scrape** and automatically saves the collected data into an Excel file.
 
-The project demonstrates web scraping, data extraction, and Excel automation using Python.
+This project is an end-to-end data collection and analysis workflow that extracts product information from an e-commerce website using Python web scraping techniques, stores the collected data in Excel, imports the data into MySQL, and performs SQL-based analysis to generate insights.
+
+The project demonstrates practical skills in web scraping, data storage, data cleaning, and SQL analysis.
+
+---
 
 ## Features
-- Scrapes product details from a website
+
+- Scrapes product data from Books to Scrape website
 - Extracts:
   - Product Name
   - Price
   - Rating
   - Availability Status
   - Product URL
-- Automatically creates and saves an Excel file
-- Stores structured data for future analysis
+- Stores scraped data automatically in Excel
+- Imports data into MySQL database
+- Performs SQL analysis on collected data
+- Cleans price values for numerical operations
+
+---
 
 ## Technologies Used
+
 - Python
 - Requests
 - BeautifulSoup4
 - OpenPyXL
 - MS Excel
+- MySQL
+- SQL
+- VS Code
+
+---
+
+## Project Workflow
+
+```text
+Website
+   ↓
+Python Web Scraping
+   ↓
+Excel File (.xlsx)
+   ↓
+CSV Conversion
+   ↓
+MySQL Database
+   ↓
+SQL Analysis
+```
+
+---
 
 ## Project Structure
 
@@ -30,8 +62,12 @@ E-Commerce-Product-Scraper/
 │
 ├── product_scraper.py
 ├── product_data.xlsx
+├── product_data.csv
+├── SQL_queries.sql
 ├── README.md
-└── requirements.txt
+```
+
+---
 
 
 ## Required Libraries
@@ -40,40 +76,102 @@ E-Commerce-Product-Scraper/
 pip install requests
 pip install beautifulsoup4
 pip install openpyxl
+pip install mysql-connector-python
 ```
 
-## Run the Project
+---
 
-Run the Python file:
+## Running the Project
+
+Run Python script:
 
 ```bash
 python product_scraper.py
 ```
 
-## Output
+After execution:
 
-After execution, an Excel file named:
+- Excel file is generated automatically
+- Data can be imported into MySQL
+- SQL queries can be used for analysis
 
-```text
-product_data.xlsx
+---
+
+## SQL Analysis Performed
+
+### Total products scraped
+
+```sql
+SELECT COUNT(*) AS total_products
+FROM products;
 ```
 
-will be created automatically containing product information.
+### Products by rating
+
+```sql
+SELECT rating, COUNT(*) AS total_books
+FROM products
+GROUP BY rating;
+```
+
+### Product availability count
+
+```sql
+SELECT availability, COUNT(*)
+FROM products
+GROUP BY availability;
+```
+
+### Highest priced products
+
+```sql
+SELECT product_name,
+CAST(
+REPLACE(REPLACE(price,'Â£',''),'£','')
+AS DECIMAL(10,2)
+) AS clean_price
+FROM products
+ORDER BY clean_price DESC;
+```
+
+### Average product price
+
+```sql
+SELECT ROUND(
+AVG(
+CAST(
+REPLACE(REPLACE(price,'Â£',''),'£','')
+AS DECIMAL(10,2)
+)
+),2
+) AS average_price
+FROM products;
+```
+
+---
 
 ## Learning Outcomes
-- Understanding HTML structure
-- Working with BeautifulSoup
+
+- Understanding website HTML structure
+- Extracting data using BeautifulSoup
 - Sending HTTP requests using Requests
-- Extracting data from websites
 - Creating Excel files using OpenPyXL
-- Automating data collection tasks
+- Data cleaning using SQL
+- Working with MySQL databases
+- Using aggregate functions in SQL
+- Performing data analysis queries
+
+---
 
 ## Future Improvements
+
 - Scrape multiple pages
 - Add product categories
-- Add data filtering
-- Export data into CSV format
-- Perform basic data analysis
+- Store data directly into MySQL
+- Create Power BI dashboard
+- Perform advanced SQL analysis
+
+---
 
 ## Author
 
