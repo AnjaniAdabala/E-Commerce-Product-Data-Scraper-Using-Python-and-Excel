@@ -32,27 +32,7 @@ E-Commerce-Product-Scraper/
 ├── product_data.xlsx
 ├── README.md
 └── requirements.txt
-```
 
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/E-Commerce-Product-Scraper.git
-```
-
-Move into the project folder:
-
-```bash
-cd E-Commerce-Product-Scraper
-```
-
-Install required libraries:
-
-```bash
-pip install -r requirements.txt
-```
 
 ## Required Libraries
 
